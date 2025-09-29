@@ -34,7 +34,7 @@ class SimpleCartAppBar extends StatelessWidget implements PreferredSizeWidget {
               onPressed: () => Get.back(),
               icon: Icon(
                 Icons.arrow_left,
-                color: dark ? AppColors.white : AppColors.dark,
+                // color: dark ? AppColors.white : AppColors.dark,
               ),
             )
           : leadingIcon != null
@@ -42,7 +42,7 @@ class SimpleCartAppBar extends StatelessWidget implements PreferredSizeWidget {
               onPressed: leadingOnPressed,
               icon: Icon(
                 leadingIcon,
-                color: dark ? AppColors.white : AppColors.dark,
+                // color: dark ? AppColors.white : AppColors.dark,
               ),
             )
           : null,

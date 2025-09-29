@@ -13,6 +13,7 @@ class ThemeController extends GetxController {
 
   void initializeTheme(Brightness platformBrightness) {
     isDarkMode.value = platformBrightness == Brightness.dark;
+    print("Initialized theme: ${isDarkMode.value ? "Dark" : "Light"}");
     Get.changeThemeMode(isDarkMode.value ? ThemeMode.dark : ThemeMode.light);
   }
 }

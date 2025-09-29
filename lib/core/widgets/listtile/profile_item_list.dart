@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:my_jwellery/core/constants/sizes.dart';
 
 class ProfileItemList extends StatelessWidget {
   final IconData icon;
@@ -14,10 +15,22 @@ class ProfileItemList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final iconColor = theme.iconTheme.color ?? theme.colorScheme.onSurface;
+    final textColor =
+        theme.textTheme.titleMedium?.color ?? theme.colorScheme.onSurface;
+    // final tileBackground = theme.colorScheme.surface;
     return ListTile(
-      leading: Icon(icon),
-      title: Text(title),
-      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+      leading: Icon(icon, color: iconColor),
+      title: Text(
+        title,
+        style: theme.textTheme.titleMedium?.copyWith(color: textColor),
+      ),
+      trailing: Icon(
+        Icons.arrow_forward_ios,
+        color: iconColor,
+        size: MySizes.iconSm + 2.0,
+      ),
       onTap: onTap,
     );
   }

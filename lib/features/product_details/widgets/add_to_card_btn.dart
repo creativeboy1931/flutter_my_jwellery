@@ -25,7 +25,7 @@ class AddToCartButton extends StatelessWidget {
           onPressed: onPressed,
           child: Text(
             StringConstent.addToCart,
-            style: Theme.of(context).textTheme.titleMedium,
+            // style: Theme.of(context).textTheme.titleMedium,
           ),
         ),
       ),

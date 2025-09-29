@@ -7,8 +7,23 @@ class BackArrow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final iconTheme = Theme.of(context).appBarTheme.iconTheme;
-    // final iconTheme = appBarTheme.iconTheme;
-    return IconButton(
+    return InkWell(
+      onTap: () => Get.back(),
+      borderRadius: BorderRadius.circular(50), // optional ripple shape
+      splashColor: Colors.transparent, // remove ripple effect
+      highlightColor: Colors.transparent, // remove tap highlight
+      hoverColor: Colors.transparent, // remove hover color (desktop/web)
+      child: Padding(
+        padding: EdgeInsets.all(8.0), // optional padding
+        child: Icon(
+          Icons.arrow_back,
+          size: iconTheme?.size ?? 24.0,
+          color: iconTheme?.color ?? Colors.white,
+        ),
+      ),
+    );
+
+    /*return IconButton(
       splashColor: Colors.transparent, // Remove ripple effect
       highlightColor: Colors.transparent, // Remove pressed color
       hoverColor: Colors.transparent, // Remove hover color (on web/desktop)
@@ -22,6 +37,6 @@ class BackArrow extends StatelessWidget {
       onPressed: () {
         Get.back();
       },
-    );
+    );*/
   }
 }

@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/get.dart';
+import 'package:my_jwellery/controller/theme_controller.dart';
 import 'package:my_jwellery/core/theme/theme.dart';
 import 'package:my_jwellery/routes/app_routes.dart';
 
 void main() {
+  // final Brightness platformBrightness =
+  //     WidgetsBinding.instance.platformDispatcher.platformBrightness;
+
+  // final themeController = Get.put(ThemeController());
+  // themeController.initializeTheme(platformBrightness);
   runApp(const MyApp());
 }
 

@@ -23,6 +23,10 @@ class MySizes {
   static double get fontSizeMd => 16.0.sp;
   static double get fontSizeLg => 18.0.sp;
   static double get fontSizeXLg => 24.0.sp;
+  static double get fontSizeXXLg => 32.0.sp;
+  static double get labelSizeSm => 12.0.sp;
+  static double get labelSizeMd => 14.0.sp;
+  static double get labelSizeLg => 16.0.sp;
 
   // Button sizes
   static double get buttonHeight => 16.0.h;
@@ -45,6 +49,7 @@ class MySizes {
   // Border radius
   static double get borderRadiusSm => 4.0.r;
   static double get borderRadiusMd => 8.0.r;
+  static double get borderRadiusXMd => 12.0.r;
   static double get borderRadiusLg => 15.0.r;
 
   // Divider height

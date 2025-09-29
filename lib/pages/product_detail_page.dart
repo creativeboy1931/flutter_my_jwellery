@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:my_jwellery/controller/product_controller.dart';
 import 'package:my_jwellery/core/widgets/appbar/simple_appbar_centre_title.dart';
+import 'package:my_jwellery/core/widgets/price_text.dart';
 import 'package:my_jwellery/core/widgets/product/qunatity_stepper.dart';
 import 'package:my_jwellery/data/model/product_model.dart';
 import 'package:my_jwellery/features/product_details/widgets/add_to_card_btn.dart';
@@ -21,7 +22,7 @@ class ProductDetailPage extends StatelessWidget {
       appBar: CentreTitleAppBar(
         title: Text(
           'Product Details',
-          style: Theme.of(context).textTheme.headlineMedium,
+          // style: Theme.of(context).appBarTheme.titleTextStyle,
         ),
       ),
       body: Column(
@@ -45,12 +46,14 @@ class ProductDetailPage extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        '\$${product.price.toStringAsFixed(2)}',
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          color: theme.primaryColor,
-                        ),
-                      ),
+                      // Price Text
+                      PriceText(product.price),
+                      // Text(
+                      //   '\$${product.price.toStringAsFixed(2)}',
+                      //   style: theme.textTheme.titleLarge?.copyWith(
+                      //     color: theme.primaryColor,
+                      //   ),
+                      // ),
                       Obx(
                         () => QuantityStepper(
                           quantity: controller.quantity.value,

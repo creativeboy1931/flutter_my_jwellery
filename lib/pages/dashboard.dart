@@ -37,7 +37,7 @@ class Dashboard extends StatelessWidget {
         appBar: SimpleCartAppBar(
           title: Text(
             "Dashboard",
-            style: Theme.of(context).textTheme.headlineMedium,
+            // style: Theme.of(context).appBarTheme.titleTextStyle,
           ),
         ),
 

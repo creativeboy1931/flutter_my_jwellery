@@ -19,10 +19,13 @@ class ThemeSwitchButton extends StatelessWidget {
       return InkWell(
         borderRadius: BorderRadius.circular(30.r),
         onTap: controller.toggleTheme,
-        child: Icon(
-          isDark ? Icons.dark_mode : Icons.light_mode,
-          color: isDark ? Colors.deepPurple : Colors.orange,
-          size: MySizes.iconMd,
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Icon(
+            isDark ? Icons.dark_mode : Icons.light_mode,
+            color: isDark ? Colors.deepPurple : Colors.orange,
+            size: MySizes.iconMd,
+          ),
         ),
 
         // SizedBox(width: 8.w),
