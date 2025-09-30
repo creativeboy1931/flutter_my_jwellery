@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:my_jwellery/controller/navigation_controller.dart';
+import 'package:my_jwellery/core/constants/string_constent.dart';
 import 'package:my_jwellery/core/widgets/appbar/custom_appbar.dart';
 import 'package:my_jwellery/features/home/screens/home_screen.dart';
 import 'package:my_jwellery/pages/profile_page.dart';
@@ -36,7 +37,7 @@ class Dashboard extends StatelessWidget {
       return Scaffold(
         appBar: SimpleCartAppBar(
           title: Text(
-            "Dashboard",
+            StringConstent.appName,
             // style: Theme.of(context).appBarTheme.titleTextStyle,
           ),
         ),

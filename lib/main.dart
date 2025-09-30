@@ -5,7 +5,8 @@ import 'package:my_jwellery/controller/theme_controller.dart';
 import 'package:my_jwellery/core/theme/theme.dart';
 import 'package:my_jwellery/routes/app_routes.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   // final Brightness platformBrightness =
   //     WidgetsBinding.instance.platformDispatcher.platformBrightness;
 

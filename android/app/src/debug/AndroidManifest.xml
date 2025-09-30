@@ -4,4 +4,10 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- <application
+  android:name="io.flutter.app.FlutterApplication"
+  android:label="my_jwellery"
+  android:icon="@mipmap/ic_launcher"
+  android:enableOnBackInvokedCallback="true"> -->
+
 </manifest>

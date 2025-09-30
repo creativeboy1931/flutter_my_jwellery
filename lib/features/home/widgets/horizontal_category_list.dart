@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_jwellery/features/home/widgets/section_title.dart';
+import 'package:my_jwellery/core/constants/sizes.dart';
 
 class HorizontalCategoryList extends StatelessWidget {
   final String title;
@@ -27,7 +28,7 @@ class HorizontalCategoryList extends StatelessWidget {
         //   padding: const EdgeInsets.symmetric(horizontal: 16.0),
         //   child: Text(title, style: theme.textTheme.titleLarge),
         // ),
-        const SizedBox(height: 12),
+        SizedBox(height: MySizes.spaceBtwItems),
 
         // Horizontal Scroll List
         SizedBox(
@@ -36,7 +37,7 @@ class HorizontalCategoryList extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             itemCount: imageUrls.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 12),
+            separatorBuilder: (_, _) => SizedBox(width: MySizes.spaceBtwItems),
             itemBuilder: (context, index) {
               return GestureDetector(
                 onTap: () => onTap?.call(index),

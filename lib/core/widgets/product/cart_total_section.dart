@@ -28,7 +28,7 @@ class CartTotalSection extends StatelessWidget {
                   '${StringConstent.total} :',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
-                PriceText(controller.totalPrice),
+                PriceText(controller.total),
               ],
             ),
           ),

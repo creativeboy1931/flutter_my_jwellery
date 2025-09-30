@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:my_jwellery/controller/product_controller.dart';
+import 'package:my_jwellery/controller/cart_controller.dart';
+import 'package:my_jwellery/core/constants/string_constent.dart';
 import 'package:my_jwellery/core/widgets/appbar/simple_appbar_centre_title.dart';
 import 'package:my_jwellery/core/widgets/price_text.dart';
 import 'package:my_jwellery/core/widgets/product/qunatity_stepper.dart';
+import 'package:my_jwellery/data/model/cart_item_model.dart';
 import 'package:my_jwellery/data/model/product_model.dart';
 import 'package:my_jwellery/features/product_details/widgets/add_to_card_btn.dart';
 import 'package:my_jwellery/features/product_details/widgets/product_image.dart';
@@ -15,13 +17,15 @@ class ProductDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final controller = Get.put(ProductController());
+    // final controller = Get.find<ProductController>();
     final ProductModel product = Get.arguments as ProductModel;
+    final CartController _cartController = Get.find<CartController>();
+    RxInt quantity = 1.obs; // Local quantity state
 
     return Scaffold(
       appBar: CentreTitleAppBar(
         title: Text(
-          'Product Details',
+          StringConstent.productDetails,
           // style: Theme.of(context).appBarTheme.titleTextStyle,
         ),
       ),
@@ -31,6 +35,8 @@ class ProductDetailPage extends StatelessWidget {
           ProductImage(
             image: product.image,
             height: MySizes.productImageHeight.clamp(190, 300),
+            isAsset: true,
+            fit: BoxFit.contain,
           ),
 
           // 2. Scrollable product content
@@ -40,7 +46,7 @@ class ProductDetailPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(product.name, style: theme.textTheme.headlineSmall),
+                  Text(product.title, style: theme.textTheme.headlineSmall),
                   const SizedBox(height: 8),
 
                   Row(
@@ -56,9 +62,10 @@ class ProductDetailPage extends StatelessWidget {
                       // ),
                       Obx(
                         () => QuantityStepper(
-                          quantity: controller.quantity.value,
-                          onIncrement: controller.increaseQuantity,
-                          onDecrement: controller.decreaseQuantity,
+                          quantity: quantity.value,
+                          onIncrement: () => quantity.value++,
+                          onDecrement: () =>
+                              quantity.value > 1 ? quantity.value-- : null,
                         ),
                       ),
                     ],
@@ -85,7 +92,14 @@ class ProductDetailPage extends StatelessWidget {
         ],
       ),
       bottomNavigationBar: AddToCartButton(
-        onPressed: () => {print("Add to cart pressed")},
+        onPressed: () {
+          _cartController.addToCart(
+            CartItemModel.fromProduct(product, quantity: quantity.value),
+          );
+
+          Get.back(); // Navigate back to the previous screen
+          print("Add to cart pressed for ${quantity.value} items");
+        },
       ),
     );
   }

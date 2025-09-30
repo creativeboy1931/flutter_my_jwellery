@@ -35,6 +35,7 @@ class ProductCard extends StatelessWidget {
                 ),
                 child: ProductImage(
                   image: product.image,
+                  isAsset: true,
                   fit: BoxFit.cover,
                   borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
                 ),
@@ -46,8 +47,10 @@ class ProductCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    product.name,
+                    product.title,
                     style: const TextStyle(fontWeight: FontWeight.bold),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 4),
                   PriceText(product.price), //prodcut price
@@ -86,7 +89,7 @@ class ProductCard extends StatelessWidget {
 
                           SizedBox(width: 4),
                           Text(
-                            product.rating.toString(),
+                            product.rating.rate.toString(),
                             style: TextStyle(fontSize: 14),
                           ),
                         ],

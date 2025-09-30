@@ -20,16 +20,24 @@ class CartPage extends StatelessWidget {
       body: Column(
         children: [
           Expanded(
-            child: Obx(
-              () => ListView.separated(
-                itemCount: controller.cartItems.length,
-                separatorBuilder: (_, __) => const ProfileDivider(),
+            child: Obx(() {
+              final cartItems = controller.cartItems;
+              return ListView.separated(
+                itemCount: cartItems.length,
+                separatorBuilder: (_, _) => const ProfileDivider(),
                 itemBuilder: (_, index) {
-                  final item = controller.cartItems[index];
-                  return CartItemTile(item: item);
+                  final item = cartItems[index];
+                  return CartItemTile(
+                    item: item,
+                    onDelete: () => controller.removeFromCart(item.id),
+                    onIncrement: () =>
+                        controller.updateQuantity(item, item.quantity + 1),
+                    onDecrement: () =>
+                        controller.updateQuantity(item, item.quantity - 1),
+                  );
                 },
-              ),
-            ),
+              );
+            }),
           ),
 
           //total and checkout button

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_instance/get_instance.dart';
+import 'package:get/utils.dart';
+import 'package:my_jwellery/controller/cart_controller.dart';
 import 'package:my_jwellery/core/constants/string_constent.dart';
 
 class AddToCartButton extends StatelessWidget {
   final VoidCallback onPressed;
-  const AddToCartButton({super.key, required this.onPressed});
+  AddToCartButton({super.key, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {

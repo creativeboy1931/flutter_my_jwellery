@@ -40,7 +40,7 @@ abstract class AppRoutes {
     GetPage(
       name: home,
       page: () => Dashboard(),
-      bindings: [DashboardBinding()],
+      bindings: [DashboardBinding(), ProductBinding()],
     ), //binding: HomeBinding()
 
     GetPage(name: profile, page: () => ProfilePage(), bindings: [AppBinding()]),

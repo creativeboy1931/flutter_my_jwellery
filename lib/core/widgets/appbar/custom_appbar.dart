@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:my_jwellery/controller/cart_controller.dart';
 import 'package:my_jwellery/core/constants/app_color.dart';
 import 'package:my_jwellery/core/constants/sizes.dart';
 import 'package:my_jwellery/routes/app_routes.dart';
@@ -52,7 +53,12 @@ class SimpleCartAppBar extends StatelessWidget implements PreferredSizeWidget {
           padding: EdgeInsets.only(right: paddingRight),
           child: Row(
             children: [
-              cartIconWithBadge(onTap: () => Get.toNamed(AppRoutes.cart)),
+              Obx(() {
+                return cartIconWithBadge(
+                  count: Get.find<CartController>().cartItems.length,
+                  onTap: () => Get.toNamed(AppRoutes.cart),
+                );
+              }),
               SizedBox(width: 15.w),
               userProfileIcon(onTap: () => Get.toNamed(AppRoutes.profile)),
             ],
@@ -67,7 +73,7 @@ class SimpleCartAppBar extends StatelessWidget implements PreferredSizeWidget {
 }
 
 //shopping cart icon with badge
-Widget cartIconWithBadge({int count = 3, VoidCallback? onTap}) {
+Widget cartIconWithBadge({int count = 0, VoidCallback? onTap}) {
   double badgeSize = 16.w.clamp(15.0, 16.0);
   return GestureDetector(
     onTap: onTap,

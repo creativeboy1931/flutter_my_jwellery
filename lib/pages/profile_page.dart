@@ -15,12 +15,13 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     ProductModel product = ProductModel(
       id: 1,
-      name: "Elegant Necklace",
+      title: "Elegant Necklace",
       description: "A beautiful and elegant necklace for special occasions.",
       price: 79.99,
+      category: "jewelery",
       image:
           "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_t.png",
-      rating: 4.5,
+      rating: Rating(rate: 4.5, count: 120),
     );
     return Scaffold(
       // appBar: AppBar(
@@ -54,8 +55,8 @@ class ProfilePage extends StatelessWidget {
             ),
             const ProfileDivider(),
             const ProfileItemList(
-              icon: Icons.logout,
-              title: "Logout",
+              icon: Icons.token_sharp,
+              title: "Analytics",
               onTap: null,
             ),
             const ProfileDivider(),
